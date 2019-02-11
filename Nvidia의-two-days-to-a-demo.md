@@ -23,7 +23,7 @@
 #### (옵션2) 1.3.2 Native하게 DIGITS 설치 : [참조](https://github.com/dusty-nv/jetson-inference#locating-object-coordinates-using-detectnet)
 이 방법은 CUDA, cuDNN과 NVcaffe를 일일이 manaully 설치하고 나서 DIGITS를 설치하는 것이다.
 
-### 1.4 Target 보드(jetson) 상에서 소스 빌드하기
+### (옵션) 1.4 Target 보드(jetson) 상에서 소스 빌드하기
 #### 1.4.1 레포지토리 복제(clone)
 ##### 1.4.1.1 레포지토리를 복제하기 위한 특정 폴더로 이동
     $ 
@@ -33,3 +33,26 @@
     $ git clone https://github.com/dusty-nv/jetson-inference
     $ cd jetson-inference
     $ git submodule update --init
+#### 1.4.2 Cmake로 환경설정
+    $ mkdir build
+    $ cd build
+    $ cmake ../
+cmake가 실행되면 특별한 사전 설치 스크립트 (CMakePreBuild.sh)가 실행되고 모든 종속성이 자동으로 설치된다.
+#### 1.4.3 프로젝트 컴파일
+    $ cd jetson-inference/build   	# omit if pwd is already /build from above
+    $ make
+###### 아키텍처에 따라 패키지는 다음 디렉토리 구조로 armhf 또는 aarch64로 빌드된다.
+    |-build
+       \aarch64		    (64-bit)
+          \bin			where the sample binaries are built to
+          \include		where the headers reside
+          \lib			where the libraries are build to
+       \armhf           (32-bit)
+          \bin			where the sample binaries are built to
+          \include		where the headers reside
+          \lib			where the libraries are build to
+aarch64/bin에 실행파일, aarch64/include에 헤더파일, aarch64/lib에 라이브러리 파일이 있다.
+
+## 2. Classifying Images with ImageNet
+* 1,000 개의 개체를 갖고있는 ImageNet 데이터베이스에서 학습이 되면, 표준 AlexNet 및 GoogleNet 네트워크가 위 1.4 단계에서 다운로드된다.
+* 여기서 imageNet을 사용하는 예제로 imagenet-console이라는 Command-line 인터페이스와 imagenet-camera 라는 라이브 카메라 프로그램을 제공한다.

@@ -5,7 +5,7 @@
 ### 1.1 nvidia graphic driver (재)설정 : [참고](https://github.com/pineland/nvidia-based-deeplearning/wiki/1.-nvidia-graphic-driver-(%EC%9E%AC)%EC%84%A4%EC%B9%98)
 
 ### 1.2 Host PC에 jetpack 설치 및 Target 보드(jetson TX2)에 모듈 심기(Flashing)
-#### 1.2.1 jetson board 종류를 고려하여 jetpack 모듈을 [jetpack|NVIDIA Developer](https://developer.nvidia.com/embedded/jetpack)에서 다운로드
+#### 1.2.1 jetson board 종류를 고려하여 jetpack 모듈을 [[jetpack|NVIDIA Developer]](https://developer.nvidia.com/embedded/jetpack)에서 다운로드
 &nbsp;&nbsp;&nbsp;여기에서는 jetson TX2 보드를 취급할 것이기 때문에 jetpack 3.3을 다운로드 받는다.
 #### 1.2.2 Jetpack 모듈 설치
     $ cd <directory where you downloaded JetPack>
@@ -23,4 +23,13 @@
 #### (옵션2) 1.3.2 Native하게 DIGITS 설치 : [참조](https://github.com/dusty-nv/jetson-inference#locating-object-coordinates-using-detectnet)
 이 방법은 CUDA, cuDNN과 NVcaffe를 일일이 manaully 설치하고 나서 DIGITS를 설치하는 것이다.
 
-### 1.4 Building from Source on Jetson
+### 1.4 Target 보드(jetson) 상에서 소스 빌드하기
+#### 1.4.1 레포지토리 복제(clone)
+##### 1.4.1.1 레포지토리를 복제하기 위한 특정 폴더로 이동
+    $ 
+##### 1.4.1.2 git와 cmake가 설치되어 있는지 확인
+    $ sudo apt-get install git cmake
+##### 1.4.1.3 복제
+    $ git clone https://github.com/dusty-nv/jetson-inference
+    $ cd jetson-inference
+    $ git submodule update --init

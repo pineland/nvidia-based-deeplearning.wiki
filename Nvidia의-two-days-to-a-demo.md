@@ -16,9 +16,11 @@
 * 위에서 jetpack 설치를 따라하면 target 보드와 usb cable 연결한 상태에서 상호간에 시스템 설정을 하면 target에 flash하게 된다.
 * [주의] 마지막에 jetson TX2에 ip를 부여하는 부분에서 jetson TX2가 인터넷에 연결되어야 되어야 한다.
 
-### 1.3 nvidia-docker를 이용한 DIGITS 설치
-#### 1.3.1 docker 설치 : [참조](https://github.com/pineland/pineland.github.com/wiki/2.-docker-%EC%84%A4%EC%B9%98)
-#### 1.3.2 nvidia-docker를 이용한 DIGITS 설치 : [참조](https://github.com/pineland/nvidia-based-deeplearning/wiki/3.1-docker%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-DIGITS-%ED%99%9C%EC%9A%A9%EB%B0%A9%EB%B2%95)
+### 1.3 DIGITS 설치
+#### (옵션1) 1.3.1 nvidia-docker를 이용한 DIGITS 설치
+##### 1.3.1.1 docker 설치 : [참조](https://github.com/pineland/pineland.github.com/wiki/2.-docker-%EC%84%A4%EC%B9%98)
+##### 1.3.1.2 nvidia-docker를 이용한 DIGITS 설치 : [참조](https://github.com/pineland/nvidia-based-deeplearning/wiki/3.1-docker%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-DIGITS-%ED%99%9C%EC%9A%A9%EB%B0%A9%EB%B2%95)
+#### (옵션2) 1.3.2 Native하게 DIGITS 설치 : [참조](https://github.com/dusty-nv/jetson-inference#locating-object-coordinates-using-detectnet)
+이 방법은 CUDA, cuDNN과 NVcaffe를 일일이 manaully 설치하고 나서 DIGITS를 설치하는 것이다.
 
-
-
+### 1.4 Building from Source on Jetson

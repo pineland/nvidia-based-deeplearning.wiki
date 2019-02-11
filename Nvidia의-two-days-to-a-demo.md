@@ -56,3 +56,14 @@ aarch64/bin에 실행파일, aarch64/include에 헤더파일, aarch64/lib에 라
 ## 2. Classifying Images with ImageNet
 * 1,000 개의 개체를 갖고있는 ImageNet 데이터베이스에서 학습이 되면, 표준 AlexNet 및 GoogleNet 네트워크가 위 1.4 단계에서 다운로드된다.
 * 여기서 imageNet을 사용하는 예제로 imagenet-console이라는 Command-line 인터페이스와 imagenet-camera 라는 라이브 카메라 프로그램을 제공한다.
+#### 2.1 Jetson에서 콘솔 프로그램 이용하기
+위 1.4(building source on jetson)를 수행한 후에
+###### 
+    $ cd jetson-inference/build/aarch64/bin
+    $ ./imagenet-console orange_0.jpg output_0.jpg          # arguments: 입력 이미지, 출력 이미지
+    $ ./imagenet-console granny_smith_1.jpg output_1.jpg
+
+#### 2.2 imageNet을 사용하여 Jetson 온보드 카메라의 라이브 이미지 식별하기
+실시간 이미지 식별 demo는 /aarch64/bin에 imagenet-camera가 있다.
+    $ ./imagenet-camera googlenet           # to run using googlenet
+    $ ./imagenet-camera alexnet             # to run using alexnet

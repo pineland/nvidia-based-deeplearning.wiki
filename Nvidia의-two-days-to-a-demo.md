@@ -65,5 +65,6 @@ aarch64/bin에 실행파일, aarch64/include에 헤더파일, aarch64/lib에 라
 
 #### 2.2 imageNet을 사용하여 Jetson 온보드 카메라의 라이브 이미지 식별하기
 실시간 이미지 식별 demo는 /aarch64/bin에 imagenet-camera가 있다.
+###### 
     $ ./imagenet-camera googlenet           # to run using googlenet
     $ ./imagenet-camera alexnet             # to run using alexnet

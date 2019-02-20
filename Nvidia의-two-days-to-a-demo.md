@@ -91,3 +91,29 @@ aarch64/bin에 실행파일, aarch64/include에 헤더파일, aarch64/lib에 라
     n01491361/
     n01494475/
     ...
+위 디렉토리 이름의 8 자리 ID 앞에 접두사가 붙은 n을 클래스의 synset ID 라고 하고, [ilsvrc12_synset_words.txt](https://github.com/dusty-nv/jetson-inference/blob/master/data/networks/ilsvrc12_synset_words.txt)에서 클래스의 이름 문자열을 조회 할 수 있다. 예를 들어, n01484850 great white shark 이다.
+
+##### 2.3.2 객체 클래스 사용자 정의
+DIGITS는 폴더의 계층구조에서 데이터를 예상하므로 그룹에 대한 디렉토리를 생성한 다음, 위에서 다운로드한 ILSVRC12의 synsets에 심볼릭 링크 할 수 있다. DIGITS는 최상위 그룹의 모든 폴더에 있는 이미지를 자동으로 결합한다. 디렉터리 구조는 아래와 유사하며 괄호 안의 값은 그룹을 구성하는 데 사용되는 클래스 수를 나타내고 괄호 안 화살표 옆에있는 값은 연결된 synset ID를 나타낸다.
+###### 
+    ‣ ball/  (7)
+    	• baseball     (→n02799071)
+    	• basketball   (→n02802426)
+    	• soccer ball  (→n04254680)
+    	• tennis ball  (→n04409515)
+    	• ...
+    ‣ bear/  (4)
+    	• brown bear   (→n02132136)
+    	• black bear   (→n02133161)
+    	• polar bear   (→n02134084)
+    	• sloth bear   (→n02134418)
+    • bike/  (3)
+    • bird/  (17)
+    • bottle/ (7)
+    • cat/  (13)
+    • dog/  (122)
+    • fish/   (5)
+    • fruit/  (12)
+    • turtle/  (5)
+    • vehicle/ (14)
+    • sign/  (2)

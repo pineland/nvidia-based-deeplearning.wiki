@@ -118,4 +118,15 @@ DIGITS는 폴더의 계층구조에서 데이터를 예상하므로 그룹에 �
     • vehicle/ (14)
     • sign/  (2)
 
-실제로 ILSVRC12에서 많은 synsets가 연결되어 있으므로 [imagenet-subset.sh](https://github.com/dusty-nv/jetson-inference/blob/master/tools/imagenet-subset.sh) 스크립트를 제공하여 디렉토리 구조를 생성하고 경로를 dataset에 제공한다.
+실제로 ILSVRC12에서 많은 synsets가 연결되어 있으므로 [imagenet-subset.sh](https://github.com/dusty-nv/jetson-inference/blob/master/tools/imagenet-subset.sh) 스크립트를 제공하여 디렉토리 구조를 생성하고 경로를 dataset에 제공한다. DIGITS 서버에서 아래의 명령을 실행하라.
+###### 
+    $ wget https://rawgit.com/dusty-nv/jetson-inference/master/tools/imagenet-subset.sh
+    $ chmod +x imagenet-subset.sh
+    $ mkdir 12_classes
+    $ ./imagenet-subset.sh /opt/datasets/imagenet/ilsvrc12 12_classes
+
+이 예에서 링크는 12_classes 폴더에 작성되며 스크립트의 첫 번째 인수는 이전 단계에서 다운로드한 ILSVRC12 경로이다.
+
+##### 2.3.3 Classification dataset를 DIGITS로 가져 오기
+브라우저를 DIGITS 서버 인스턴스로 이동하고 dataset 탭의 드롭 다운에서 새로운 Classification dataset를 생성하도록 선택하라.
+

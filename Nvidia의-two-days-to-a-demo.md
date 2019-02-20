@@ -117,3 +117,5 @@ DIGITS는 폴더의 계층구조에서 데이터를 예상하므로 그룹에 �
     • turtle/  (5)
     • vehicle/ (14)
     • sign/  (2)
+
+실제로 ILSVRC12에서 많은 synsets가 연결되어 있으므로 [imagenet-subset.sh](https://github.com/dusty-nv/jetson-inference/blob/master/tools/imagenet-subset.sh) 스크립트를 제공하여 디렉토리 구조를 생성하고 경로를 dataset에 제공한다.

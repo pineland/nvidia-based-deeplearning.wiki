@@ -151,3 +151,13 @@ Training images 경로를 이전 단계의 12_classes 폴더로 설정하고 다
 학습할 GPU를 선택한 후, 아래쪽에있는 Create 버튼을 클릭하여 학습을 시작한다.  
 ![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-new-model.png)  
 
+##### 2.3.5 DIGITS의 식별 모델 점검
+학습이 30 epoches을 완료 한 후에는 학습된 모델이 다음과 같이 나타나야한다.  
+![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-model.png)  
+이 시점에서 DIGITS의 일부 예제 이미지에 대한 새로운 모델의 추론을 테스트 해 볼 수 있다. 위의 그림과 같은 페이지에서 학습된 모델 섹션 아래로 스크롤한다. Test a Single Image 에서 시도할 이미지(예: /ilsvrc12/n02127052/n02127052_1203.jpg)를 선택한다.  
+![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-test-single-image.png)  
+  
+Classify One 버튼을 누르면 다음과 비슷한 페이지가 나타난다.  
+
+![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-infer-cat.png)  
+이미지는 새 GoogleNet-12 모델로 분류되며 원래 GoogleNet-1000에서는 Lynx에 속한다.

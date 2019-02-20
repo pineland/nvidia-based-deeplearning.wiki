@@ -63,16 +63,31 @@ aarch64/bin에 실행파일, aarch64/include에 헤더파일, aarch64/lib에 라
     $ ./imagenet-console orange_0.jpg output_0.jpg          # arguments: 입력 이미지, 출력 이미지
     $ ./imagenet-console granny_smith_1.jpg output_1.jpg
 
-#### 2.2 imageNet을 사용하여 Jetson 온보드 카메라의 라이브 이미지 식별하기
+#### 2.2 imageNet을 사용하여 Jetson onboard Camera의 Live images 식별하기
 실시간 이미지 식별 demo는 /aarch64/bin에 imagenet-camera가 있다.
 ###### 
     $ ./imagenet-camera googlenet           # to run using googlenet
     $ ./imagenet-camera alexnet             # to run using alexnet
 
-#### 2.3 DIGITS를 이용한 Detection class 추가하여 학습하기
+#### 2.3 DIGITS를 이용한 Detection class 추가하여 재학습하기
 * 다운로드한 기존 GoogleNet 및 AlexNet 모델은 ImageNet ILSVRC12(100G)의 1000 클래스에 대해 사전학습된 것이다.
-* 새로운 객체 클래스를 인식하려면 DIGITS를 사용하여 새로운 데이터에 대해 네트워크를 재 훈련 할 수 있습니다.
+* 새로운 객체 클래스를 인식하려면 DIGITS를 사용하여 새로운 데이터에 대해 네트워크를 재훈련 할 수 있다.
 * 여러 개의 하위 클래스를 하나로 그룹화하여 기존 클래스를 다르게 구성 할 수도 있다.
-##### 2.3.1 이미지 detection dataset 다운로드
+##### 2.3.1 이미지 Recognition dataset 다운로드
+* dataset은 imagenet-download.py 이미지 크롤러를 사용하여 DIGITS 서버로 다운로드되며, 아래 명령어로 imagenet-download.py와 그 외 필요한 list파일들이 다운로드된다.
 * 먼저 DIGITS 서버에 충분한 디스크 공간(120G 이상 추천)이 있는지 확인한 후, 데이터 세트가 저장 될 해당 컴퓨터의 디렉토리에서 다음 명령을 실행한다.
-
+* 참고로, ILSVRC12 클래스 (100GB)를 다운로드하는데 괜찮은 연결로 하룻밤 정도 걸린다.
+###### 
+    $ wget --no-check-certificate https://nvidia.box.com/shared/static/gzr5iewf5aouhc5exhp3higw6lzhcysj.gz -O ilsvrc12_urls.tar.gz
+    $ tar -xzvf ilsvrc12_urls.tar.gz               # ilsvrc12_urls.txt (list 파일) 생성
+    $ wget https://rawgit.com/dusty-nv/jetson-inference/master/tools/imagenet-download.py
+    $ python imagenet-download.py ilsvrc12_urls.txt . --jobs 100 --retry 3 --sleep 0
+  
+크롤러는 분류에 해당하는 하위 디렉토리로 이미지를 다운로드하는데, 각 이미지 클래스는 1000 개의 디렉토리(ILSVRC12의 각 클래스에 하나씩)가 있는 자체 디렉토리에 저장된다. 폴더는 다음과 유사한 이름 지정 체계로 구성된다.
+###### 
+    n01440764/
+    n01443537/
+    n01484850/
+    n01491361/
+    n01494475/
+    ...

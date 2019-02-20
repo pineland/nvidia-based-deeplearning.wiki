@@ -128,5 +128,10 @@ DIGITS는 폴더의 계층구조에서 데이터를 예상하므로 그룹에 �
 이 예에서 링크는 12_classes 폴더에 작성되며 스크립트의 첫 번째 인수는 이전 단계에서 다운로드한 ILSVRC12 경로이다.
 
 ##### 2.3.3 Classification dataset를 DIGITS로 가져 오기
-브라우저를 DIGITS 서버 인스턴스로 이동하고 dataset 탭의 드롭 다운에서 새로운 Classification dataset를 생성하도록 선택하라.
-
+브라우저를 DIGITS 서버 인스턴스로 이동하고 dataset 탭의 드롭 다운에서 새로운 Classification dataset를 생성하도록 선택한다.
+![](https://raw.githubusercontent.com/dusty-nv/jetson-inference/master/docs/images/imagenet-digits-new-dataset-menu.png)
+Training images 경로를 이전 단계의 12_classes 폴더로 설정하고 다음을 수행한다.
+* % for validation: 10
+* Group Name: ImageNet
+* Dataset Name: ImageNet-ILSVRC12-subset
+![](https://raw.githubusercontent.com/dusty-nv/jetson-inference/master/docs/images/imagenet-digits-new-dataset.png)

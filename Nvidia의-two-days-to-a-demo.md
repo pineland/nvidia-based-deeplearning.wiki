@@ -138,4 +138,16 @@ Training images 경로를 이전 단계의 12_classes 폴더로 설정하고 다
 ![](https://raw.githubusercontent.com/dusty-nv/jetson-inference/master/docs/images/imagenet-digits-new-dataset.png)  
   
 페이지 하단의 create 버튼을 사용하여 dataset를 가져온다.(10-15분 소요)  
-다음으로 새로운 모델을 만든다.
+
+##### 2.3.4 DIGITS로 이미지 식별 모델 생성하기
+이전 데이터 가져 오기 작업이 완료되면 DIGITS 홈 화면으로 돌아가서 Model tab을 선택하고 드롭 다운에서 새 Classification Model을 작성하도록 선택한다.  
+![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-new-model-menu.png)  
+다음과 같이 설정한다.  
+* Select Dataset: ImageNet-ILSVRC12-subset
+* Subtract Mean: Pixel
+* Standard Networks: GoogleNet
+* Group Name: ImageNet
+* Model Name: GoogleNet-ILSVRC12-subset
+학습할 GPU를 선택한 후, 아래쪽에있는 Create 버튼을 클릭하여 학습을 시작한다.  
+![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-new-model.png)  
+

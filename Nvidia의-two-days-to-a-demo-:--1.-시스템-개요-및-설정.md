@@ -64,10 +64,11 @@
   
 먼저 필수 OS 및 도구로 호스트 PC를 설정하고 구성한다.  
   
-### 5.1. Ubuntu 16.04 및 nvidia graphic driver 설정
+### 5.1. Ubuntu 16.04 설치 및 nvidia graphic driver 설정
 #### 5.1.1 Ubuntu 16.04 설치
 [Ubuntu 16.04 다운로드 사이트](http://releases.ubuntu.com/16.04/ubuntu-16.04.2-desktop-amd64.iso)에서 다운로드 및 설치한다.
 #### 5.1.2 nvidia graphic driver (재)설정 : [참고](https://github.com/pineland/nvidia-based-deeplearning/wiki/1.-nvidia-graphic-driver-(%EC%9E%AC)%EC%84%A4%EC%B9%98)
+* nvidia-driver 버전을 CUDA와 cuDNN과 맞춰서 선택하여 설치를 한다. 여기에서는 384 설치한다.
 
 ### 5.2. Host PC에 jetpack 설치 및 Target 보드(jetson TX2)에 모듈 심기(Flashing)
 #### 5.2.1 jetson board 종류를 고려하여 jetpack 모듈을 [[jetpack|NVIDIA Developer]](https://developer.nvidia.com/embedded/jetpack)에서 다운로드
@@ -76,7 +77,7 @@
     $ cd <directory where you downloaded JetPack>
     $ chmod +x JetPack-L4T-<version>-linux-x64.run
     $ ./JetPack-L4T-<version>-linux-x64.run
-* [jetpack 설치가이드](https://docs.nvidia.com/jetson/jetpack/index.html#jetpack/4.1.1/install.htm%3FTocPath%3D_____3)에 따라서 설치한다.
+* [<jetpack 설치가이드>](https://docs.nvidia.com/jetson/jetpack/index.html#jetpack/4.1.1/install.htm%3FTocPath%3D_____3)에 따라서 설치한다.
 #### 5.2.3 Target 보드(jetson TX2)에 flashing
 * 위에서 jetpack 설치를 따라하면 target 보드와 usb cable 연결한 상태에서 상호간에 시스템 설정을 하면 target에 flash하게 된다.
 * [주의] 마지막에 jetson TX2에 ip를 부여하는 부분에서 jetson TX2가 인터넷에 연결되어야 되어야 한다.

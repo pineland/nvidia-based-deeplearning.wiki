@@ -79,8 +79,8 @@
     $ ./JetPack-L4T-<version>-linux-x64.run
 * [<jetpack 설치가이드>](https://docs.nvidia.com/jetson/jetpack/index.html#jetpack/4.1.1/install.htm%3FTocPath%3D_____3)에 따라서 설치한다.
 #### 5.2.3 Target 보드(jetson TX2)에 flashing
-* 위에서 jetpack 설치를 따라하면 target 보드와 usb cable 연결한 상태에서 상호간에 시스템 설정을 하면 target에 flash하게 된다.
-* [주의] 마지막에 jetson TX2에 ip를 부여하는 부분에서 jetson TX2가 인터넷에 연결되어야 되어야 한다.
+* 위에서 jetpack 설치를 따라하면 target 보드와 usb cable 연결한 상태에서 상호간에 시스템 설정을 하면 target에 flash하게 된다.  
+※ <주의> 마지막에 jetson TX2에 ip를 부여하는 부분에서 jetson TX2가 인터넷에 연결되어야 되어야 한다.
 
 ### 5.3. DIGITS 설치
 #### (옵션1) 5.3.1 nvidia-docker를 이용한 DIGITS 설치

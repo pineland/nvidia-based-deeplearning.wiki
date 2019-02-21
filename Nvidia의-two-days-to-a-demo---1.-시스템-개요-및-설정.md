@@ -53,47 +53,51 @@
 ## 4. DIGITS 워크플로우
 * [DIGITS](https://github.com/dusty-nv/jetson-inference/blob/master/docs/deep-learning.md)는 NVIDIA에서 만든 누구나 쉽게 GPU 가속으로 네트워크를 시작하고 대화식으로 학습할 수 있는 [오픈소스 웹프로그램](https://github.com/NVIDIA/DIGITS)이다.
 * DIGITS를 포함한 NVIDIA의 DNN tools를 사용하면 쉽게 DNN을 학습하고 고성능으로 현장에 배포 할 수 있다. [[참고](https://github.com/NVIDIA/DIGITS/blob/master/docs/GettingStarted.md)]  
+* discrete GPU는 일반적으로 서버, PC 또는 노트북에서 DIGITS 학습을 위해 사용되며 Jetson 및 통합 GPU는 임베디드 폼 팩터에서 사용된다.  
+* NVIDIA DIGITS는 클라우드나 PC 내의 annoted dataset에서 네트워크 모델을 대화식으로 학습하는 데 사용되는 반면, TensorRT 및 Jetson은 현장에서 runtime inference을 배포하는 데 사용된다.
+* TensorRT는 두 배 이상의 DNN inference에 그래프 최적화 및 half-precision FP16 support을 사용한다. DIGITS와 TensorRT는 함께 advanced AI와 Perception을 구현할 수있는 심층 신경 네트워크를 개발하고 배포하기위한 효과적인 워크 플로를 형성한다.
 
+![](https://github.com/dusty-nv/jetson-inference/blob/master/docs/deep-learning.md)  
 
-## 2. 시스템 설정
+## 5. 시스템 설정
 
-### 2.1. nvidia graphic driver (재)설정 : [참고](https://github.com/pineland/nvidia-based-deeplearning/wiki/1.-nvidia-graphic-driver-(%EC%9E%AC)%EC%84%A4%EC%B9%98)
+### 5.1. nvidia graphic driver (재)설정 : [참고](https://github.com/pineland/nvidia-based-deeplearning/wiki/1.-nvidia-graphic-driver-(%EC%9E%AC)%EC%84%A4%EC%B9%98)
 
-### 2.2. Host PC에 jetpack 설치 및 Target 보드(jetson TX2)에 모듈 심기(Flashing)
-#### 2.2.1 jetson board 종류를 고려하여 jetpack 모듈을 [[jetpack|NVIDIA Developer]](https://developer.nvidia.com/embedded/jetpack)에서 다운로드
+### 5.2. Host PC에 jetpack 설치 및 Target 보드(jetson TX2)에 모듈 심기(Flashing)
+#### 5.2.1 jetson board 종류를 고려하여 jetpack 모듈을 [[jetpack|NVIDIA Developer]](https://developer.nvidia.com/embedded/jetpack)에서 다운로드
 &nbsp;&nbsp;&nbsp;여기에서는 jetson TX2 보드를 취급할 것이기 때문에 jetpack 3.3을 다운로드 받는다.
-#### 2.2.2 Jetpack 모듈 설치
+#### 5.2.2 Jetpack 모듈 설치
     $ cd <directory where you downloaded JetPack>
     $ chmod +x JetPack-L4T-<version>-linux-x64.run
     $ ./JetPack-L4T-<version>-linux-x64.run
 * [jetpack 설치가이드](https://docs.nvidia.com/jetson/jetpack/index.html#jetpack/4.1.1/install.htm%3FTocPath%3D_____3)에 따라서 설치한다.
-#### 2.2.3 Target 보드(jetson TX2)에 flashing
+#### 5.2.3 Target 보드(jetson TX2)에 flashing
 * 위에서 jetpack 설치를 따라하면 target 보드와 usb cable 연결한 상태에서 상호간에 시스템 설정을 하면 target에 flash하게 된다.
 * [주의] 마지막에 jetson TX2에 ip를 부여하는 부분에서 jetson TX2가 인터넷에 연결되어야 되어야 한다.
 
-### 2.3. DIGITS 설치
-#### (옵션1) 2.3.1 nvidia-docker를 이용한 DIGITS 설치
-##### 2.3.1.1 docker 설치 : [참조](https://github.com/pineland/pineland.github.com/wiki/2.-docker-%EC%84%A4%EC%B9%98)
-##### 2.3.1.2 nvidia-docker를 이용한 DIGITS 설치 : [참조](https://github.com/pineland/nvidia-based-deeplearning/wiki/3.1-docker%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-DIGITS-%ED%99%9C%EC%9A%A9%EB%B0%A9%EB%B2%95)
-#### (옵션2) 2.3.2 Native하게 DIGITS 설치 : [참조](https://github.com/dusty-nv/jetson-inference#locating-object-coordinates-using-detectnet)
+### 5.3. DIGITS 설치
+#### (옵션1) 5.3.1 nvidia-docker를 이용한 DIGITS 설치
+##### 5.3.1.1 docker 설치 : [참조](https://github.com/pineland/pineland.github.com/wiki/2.-docker-%EC%84%A4%EC%B9%98)
+##### 5.3.1.2 nvidia-docker를 이용한 DIGITS 설치 : [참조](https://github.com/pineland/nvidia-based-deeplearning/wiki/3.1-docker%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-DIGITS-%ED%99%9C%EC%9A%A9%EB%B0%A9%EB%B2%95)
+#### (옵션2) 5.3.2 Native하게 DIGITS 설치 : [참조](https://github.com/dusty-nv/jetson-inference#locating-object-coordinates-using-detectnet)
 이 방법은 CUDA, cuDNN과 NVcaffe를 일일이 manaully 설치하고 나서 DIGITS를 설치하는 것이다.
 
-### (옵션) 2.4. Target 보드(jetson) 상에서 소스 빌드하기
-#### 2.4.1 레포지토리 복제(clone)
-##### 2.4.1.1 레포지토리를 복제하기 위한 특정 폴더로 이동
+### (옵션) 5.4. Target 보드(jetson) 상에서 소스 빌드하기
+#### 5.4.1 레포지토리 복제(clone)
+##### 5.4.1.1 레포지토리를 복제하기 위한 특정 폴더로 이동
     $ 
-##### 2.4.1.2 git와 cmake가 설치되어 있는지 확인
+##### 5.4.1.2 git와 cmake가 설치되어 있는지 확인
     $ sudo apt-get install git cmake
-##### 2.4.1.3 복제
+##### 5.4.1.3 복제
     $ git clone https://github.com/dusty-nv/jetson-inference
     $ cd jetson-inference
     $ git submodule update --init
-#### 2.4.2 Cmake로 환경설정
+#### 5.4.2 Cmake로 환경설정
     $ mkdir build
     $ cd build
     $ cmake ../
 cmake가 실행되면 특별한 사전 설치 스크립트 (CMakePreBuild.sh)가 실행되고 모든 종속성이 자동으로 설치된다.
-#### 2.4.3 프로젝트 컴파일
+#### 5.4.3 프로젝트 컴파일
     $ cd jetson-inference/build   	# omit if pwd is already /build from above
     $ make
 ##### 아키텍처에 따라 패키지는 다음 디렉토리 구조로 armhf 또는 aarch64로 빌드된다.

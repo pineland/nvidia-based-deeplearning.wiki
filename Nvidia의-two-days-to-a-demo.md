@@ -141,6 +141,7 @@ Training images 경로를 이전 단계의 12_classes 폴더로 설정하고 다
 
 ##### 2.3.4 DIGITS로 이미지 식별 모델 생성하기
 이전 데이터 가져 오기 작업이 완료되면 DIGITS 홈 화면으로 돌아가서 Model tab을 선택하고 드롭 다운에서 새 Classification Model을 작성하도록 선택한다.  
+  
 ![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-new-model-menu.png)  
  
 다음과 같이 설정한다.  
@@ -150,13 +151,16 @@ Training images 경로를 이전 단계의 12_classes 폴더로 설정하고 다
 * Group Name: ImageNet
 * Model Name: GoogleNet-ILSVRC12-subset
 학습할 GPU를 선택한 후, 아래쪽에있는 Create 버튼을 클릭하여 학습을 시작한다.  
+  
 ![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-new-model.png)  
 
 ##### 2.3.5 DIGITS의 식별 모델 점검
 학습이 30 epoches을 완료 한 후에는 학습된 모델이 다음과 같이 나타나야한다.  
+  
 ![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-model.png)  
   
-이 시점에서 DIGITS의 일부 예제 이미지에 대한 새로운 모델의 추론을 테스트 해 볼 수 있다. 위의 그림과 같은 페이지에서 학습된 모델 섹션 아래로 스크롤한다. Test a Single Image 에서 시도할 이미지(예: /ilsvrc12/n02127052/n02127052_1203.jpg)를 선택한다.  
+이 시점에서 DIGITS의 일부 예제 이미지에 대한 새로운 모델의 추론을 테스트 해 볼 수 있다. 위의 그림과 같은 페이지에서 학습된 모델 섹션 아래로 스크롤한다. Test a Single Image 에서 시도할 이미지(예: /ilsvrc12/n02127052/n02127052_1203.jpg)를 선택한다. 
+   
 ![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-test-single-image.png)  
   
 Classify One 버튼을 누르면 다음과 비슷한 페이지가 나타난다.  
@@ -165,4 +169,26 @@ Classify One 버튼을 누르면 다음과 비슷한 페이지가 나타난다.
 이미지는 새 GoogleNet-12 모델로 분류되며 원래 GoogleNet-1000에서는 Lynx에 속한다.  
 ##### 2.3.6 Jetson에 모델 Snapshot 다운로드
 Jetson TX1 / TX2의 브라우저에서 DIGITS 서버와 GoogleNet-ILSVRC12 하위 모델로 이동한다. Trained Models 섹션에서 드롭 다운하여 원하는 스냅 샷(보통 가장 높은 epoch를 가진 스냅 샷)을 선택하고  Download Model 버튼을 클릭한다.
-![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-model-download.png)
+  
+![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-model-download.png)  
+  
+선택적으로, 동일한 네트워크에서 Jetson 및 DIGITS 서버에 액세스 할 수 없는 경우 위 단계를 사용하여 스냅 샷을 중간 시스템에 다운로드 한 다음 SCP 또는 USB 스틱을 사용하여 Jetson에 복사 할 수 있다. 그런 다음 아래와 유사한 명령으로 아카이브 압축을 푼다.  
+###### 
+    tar -xzvf 20170524-140310-8c0b_epoch_30.0.tar.gz
+다음으로 Jetson에서 실행되는 TensorRT에 사용자 지정 스냅 샷을 load한다.  
+##### 2.3.7 Jetson에 사용자 정의 모델(Custom Model) Load
+이전에 사용했던 imagenet-console 및 imagenet-camera 프로그램도 사용자 정의 모델 스냅 샷 로드를 위한 확장 커맨드라인 매개 변수를 허용한다. 아래의 $ NET 변수를 압축 해제 된 스냅 샷 경로로 설정한다.  
+###### 
+    $ NET=networks/GoogleNet-ILSVRC12-subset
+
+    $ ./imagenet-console bird_0.jpg output_0.jpg --prototxt=$NET/deploy.prototxt \
+      --model=$NET/snapshot_iter_184080.caffemodel --labels=$NET/labels.txt \
+      --input_blob=data --output_blob=softmax
+  
+이전과 같이 식별 및 정확도가 출력 이미지에 오버레이된다. 원래 네트워크의 결과와 비교할 때, 재 훈련 된 GoogleNet-12는 원래 GoogleNet-1000과 비슷한 식별을 만든다.
+  
+![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-tensorRT-console-bird.png)  
+  
+위의 확장 커맨드라인 매개 변수는 imagenet-camera를 사용하여 사용자 정의 분류 모델을 로드한다.  
+
+### 3. DetectNet을 사용하여 개체 좌표 찾기

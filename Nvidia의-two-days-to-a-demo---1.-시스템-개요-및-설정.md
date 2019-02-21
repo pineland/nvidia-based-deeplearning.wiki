@@ -53,11 +53,11 @@
 ## 4. DIGITS 워크플로우
 * [DIGITS](https://github.com/dusty-nv/jetson-inference/blob/master/docs/deep-learning.md)는 NVIDIA에서 만든 누구나 쉽게 GPU 가속으로 네트워크를 시작하고 대화식으로 학습할 수 있는 [오픈소스 웹프로그램](https://github.com/NVIDIA/DIGITS)이다.
 * DIGITS를 포함한 NVIDIA의 DNN tools를 사용하면 쉽게 DNN을 학습하고 고성능으로 현장에 배포 할 수 있다. [[참고](https://github.com/NVIDIA/DIGITS/blob/master/docs/GettingStarted.md)]  
+![](https://github.com/dusty-nv/jetson-inference/blob/master/docs/deep-learning.md)  
 * discrete GPU는 일반적으로 서버, PC 또는 노트북에서 DIGITS 학습을 위해 사용되며 Jetson 및 통합 GPU는 임베디드 폼 팩터에서 사용된다.  
 * NVIDIA DIGITS는 클라우드나 PC 내의 annoted dataset에서 네트워크 모델을 대화식으로 학습하는 데 사용되는 반면, TensorRT 및 Jetson은 현장에서 runtime inference을 배포하는 데 사용된다.
-* TensorRT는 두 배 이상의 DNN inference에 그래프 최적화 및 half-precision FP16 support을 사용한다. DIGITS와 TensorRT는 함께 advanced AI와 Perception을 구현할 수있는 심층 신경 네트워크를 개발하고 배포하기위한 효과적인 워크 플로를 형성한다.
-
-![](https://github.com/dusty-nv/jetson-inference/blob/master/docs/deep-learning.md)  
+* TensorRT는 두 배 이상의 DNN inference에 그래프 최적화 및 half-precision FP16 support을 사용한다. DIGITS와 TensorRT는 함께 advanced AI와 Perception을 구현할 수있는 심층 신경 네트워크를 개발하고 배포하기위한 효과적인 워크 플로를 형성한다.  
+![](https://camo.githubusercontent.com/57a2ca73c2cd3461b39b4abe48582d7aa579a928/68747470733a2f2f61373061643264313639393638323065363238352d33633331353436323937363334336439303364356233613033623639303732642e73736c2e6366322e7261636b63646e2e636f6d2f3930626465316638356139353231353762393134663735613966383733396332)  
 
 ## 5. 시스템 설정
 

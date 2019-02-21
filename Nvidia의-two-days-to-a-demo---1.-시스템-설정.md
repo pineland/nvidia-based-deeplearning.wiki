@@ -2,7 +2,7 @@
 
 ## 1. nvidia graphic driver (재)설정 : [참고](https://github.com/pineland/nvidia-based-deeplearning/wiki/1.-nvidia-graphic-driver-(%EC%9E%AC)%EC%84%A4%EC%B9%98)
 
-## 2 Host PC에 jetpack 설치 및 Target 보드(jetson TX2)에 모듈 심기(Flashing)
+## 2. Host PC에 jetpack 설치 및 Target 보드(jetson TX2)에 모듈 심기(Flashing)
 ### 2.1 jetson board 종류를 고려하여 jetpack 모듈을 [[jetpack|NVIDIA Developer]](https://developer.nvidia.com/embedded/jetpack)에서 다운로드
 &nbsp;&nbsp;&nbsp;여기에서는 jetson TX2 보드를 취급할 것이기 때문에 jetpack 3.3을 다운로드 받는다.
 ### 2.2 Jetpack 모듈 설치

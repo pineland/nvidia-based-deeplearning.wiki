@@ -142,6 +142,7 @@ Training images 경로를 이전 단계의 12_classes 폴더로 설정하고 다
 ##### 2.3.4 DIGITS로 이미지 식별 모델 생성하기
 이전 데이터 가져 오기 작업이 완료되면 DIGITS 홈 화면으로 돌아가서 Model tab을 선택하고 드롭 다운에서 새 Classification Model을 작성하도록 선택한다.  
 ![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-new-model-menu.png)  
+ 
 다음과 같이 설정한다.  
 * Select Dataset: ImageNet-ILSVRC12-subset
 * Subtract Mean: Pixel
@@ -154,10 +155,14 @@ Training images 경로를 이전 단계의 12_classes 폴더로 설정하고 다
 ##### 2.3.5 DIGITS의 식별 모델 점검
 학습이 30 epoches을 완료 한 후에는 학습된 모델이 다음과 같이 나타나야한다.  
 ![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-model.png)  
+  
 이 시점에서 DIGITS의 일부 예제 이미지에 대한 새로운 모델의 추론을 테스트 해 볼 수 있다. 위의 그림과 같은 페이지에서 학습된 모델 섹션 아래로 스크롤한다. Test a Single Image 에서 시도할 이미지(예: /ilsvrc12/n02127052/n02127052_1203.jpg)를 선택한다.  
 ![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-test-single-image.png)  
   
 Classify One 버튼을 누르면 다음과 비슷한 페이지가 나타난다.  
 
 ![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-infer-cat.png)  
-이미지는 새 GoogleNet-12 모델로 분류되며 원래 GoogleNet-1000에서는 Lynx에 속한다.
+이미지는 새 GoogleNet-12 모델로 분류되며 원래 GoogleNet-1000에서는 Lynx에 속한다.  
+##### 2.3.6 Jetson에 모델 Snapshot 다운로드
+Jetson TX1 / TX2의 브라우저에서 DIGITS 서버와 GoogleNet-ILSVRC12 하위 모델로 이동한다. Trained Models 섹션에서 드롭 다운하여 원하는 스냅 샷(보통 가장 높은 epoch를 가진 스냅 샷)을 선택하고  Download Model 버튼을 클릭한다.
+![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-model-download.png)

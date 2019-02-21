@@ -50,6 +50,11 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Jetson TX2 Developer Kit with JetPack 3.0 or newer (Ubuntu 16.04 aarch64).  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Jetson TX1 Developer Kit with JetPack 2.3 or newer (Ubuntu 16.04 aarch64).  
 
+## 3. DIGITS 워크플로우
+ introductory primer
+NVIDIA의 DNN tools를 사용하면 쉽게 DNN을 학습하고 고성능으로 현장에 배포 할 수 있다. [[참고](https://github.com/NVIDIA/DIGITS/blob/master/docs/GettingStarted.md)]  
+
+
 ## 2. 시스템 설정
 
 ### 2.1. nvidia graphic driver (재)설정 : [참고](https://github.com/pineland/nvidia-based-deeplearning/wiki/1.-nvidia-graphic-driver-(%EC%9E%AC)%EC%84%A4%EC%B9%98)

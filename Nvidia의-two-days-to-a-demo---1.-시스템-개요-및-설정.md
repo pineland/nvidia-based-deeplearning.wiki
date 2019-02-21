@@ -64,7 +64,10 @@
   
 먼저 필수 OS 및 도구로 호스트 PC를 설정하고 구성한다.  
   
-### 5.1. nvidia graphic driver (재)설정 : [참고](https://github.com/pineland/nvidia-based-deeplearning/wiki/1.-nvidia-graphic-driver-(%EC%9E%AC)%EC%84%A4%EC%B9%98)
+### 5.1. Ubuntu 16.04 및 nvidia graphic driver 설정
+#### 5.1.1 Ubuntu 16.04 설치
+[Ubuntu 16.04 다운로드 사이트](http://releases.ubuntu.com/16.04/ubuntu-16.04.2-desktop-amd64.iso)에서 다운로드 및 설치한다.
+#### 5.1.2 nvidia graphic driver (재)설정 : [참고](https://github.com/pineland/nvidia-based-deeplearning/wiki/1.-nvidia-graphic-driver-(%EC%9E%AC)%EC%84%A4%EC%B9%98)
 
 ### 5.2. Host PC에 jetpack 설치 및 Target 보드(jetson TX2)에 모듈 심기(Flashing)
 #### 5.2.1 jetson board 종류를 고려하여 jetpack 모듈을 [[jetpack|NVIDIA Developer]](https://developer.nvidia.com/embedded/jetpack)에서 다운로드

@@ -60,7 +60,10 @@
 ![](https://camo.githubusercontent.com/57a2ca73c2cd3461b39b4abe48582d7aa579a928/68747470733a2f2f61373061643264313639393638323065363238352d33633331353436323937363334336439303364356233613033623639303732642e73736c2e6366322e7261636b63646e2e636f6d2f3930626465316638356139353231353762393134663735613966383733396332)  
 
 ## 5. 시스템 설정
-
+시스템 설정하는 과정마다 가능한 [NVIDIA GPU Cloud (NGC)](https://www.nvidia.com/en-us/gpu-cloud/) 또는 [nvidia-docker](https://github.com/NVIDIA/nvidia-docker)를 사용하면 편리하다. 이 방법들은 호스트에서 드라이버 및 기계 학습 프레임 워크의 설치를 자동화해준다. NGC를 사용하여 Docker 이미지를 로컬로 배포하거나 AWS 또는 Azure N 시리즈와 같은 클라우드 제공 업체에 원격으로 배포 할 수 있다.  
+  
+먼저 필수 OS 및 도구로 호스트 PC를 설정하고 구성한다.  
+  
 ### 5.1. nvidia graphic driver (재)설정 : [참고](https://github.com/pineland/nvidia-based-deeplearning/wiki/1.-nvidia-graphic-driver-(%EC%9E%AC)%EC%84%A4%EC%B9%98)
 
 ### 5.2. Host PC에 jetpack 설치 및 Target 보드(jetson TX2)에 모듈 심기(Flashing)

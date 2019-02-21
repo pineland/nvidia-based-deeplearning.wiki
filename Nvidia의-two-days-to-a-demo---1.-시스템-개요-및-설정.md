@@ -50,9 +50,9 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Jetson TX2 Developer Kit with JetPack 3.0 or newer (Ubuntu 16.04 aarch64).  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Jetson TX1 Developer Kit with JetPack 2.3 or newer (Ubuntu 16.04 aarch64).  
 
-## 3. DIGITS 워크플로우
- introductory primer
-NVIDIA의 DNN tools를 사용하면 쉽게 DNN을 학습하고 고성능으로 현장에 배포 할 수 있다. [[참고](https://github.com/NVIDIA/DIGITS/blob/master/docs/GettingStarted.md)]  
+## 4. DIGITS 워크플로우
+* [DIGITS](https://github.com/dusty-nv/jetson-inference/blob/master/docs/deep-learning.md)는 NVIDIA에서 만든 누구나 쉽게 GPU 가속으로 네트워크를 시작하고 대화식으로 학습할 수 있는 [오픈소스 웹프로그램](https://github.com/NVIDIA/DIGITS)이다.
+* DIGITS를 포함한 NVIDIA의 DNN tools를 사용하면 쉽게 DNN을 학습하고 고성능으로 현장에 배포 할 수 있다. [[참고](https://github.com/NVIDIA/DIGITS/blob/master/docs/GettingStarted.md)]  
 
 
 ## 2. 시스템 설정

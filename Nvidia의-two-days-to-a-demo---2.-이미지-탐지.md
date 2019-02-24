@@ -1,24 +1,24 @@
 ## 2. Classifying Images with ImageNet
 * 1,000 개의 개체를 갖고있는 ImageNet 데이터베이스에서 학습이 되면, 표준 AlexNet 및 GoogleNet 네트워크가 위 1.4 단계에서 다운로드된다.
 * 여기서 imageNet을 사용하는 예제로 imagenet-console이라는 Command-line 인터페이스와 imagenet-camera 라는 라이브 카메라 프로그램을 제공한다.
-#### 2.1 Jetson에서 콘솔 프로그램 이용하기
+### 2.1 Jetson에서 콘솔 프로그램 이용하기
 위 1.4(building source on jetson)를 수행한 후에
 ###### 
     $ cd jetson-inference/build/aarch64/bin
     $ ./imagenet-console orange_0.jpg output_0.jpg          # arguments: 입력 이미지, 출력 이미지
     $ ./imagenet-console granny_smith_1.jpg output_1.jpg
 
-#### 2.2 imageNet을 사용하여 Jetson onboard Camera의 Live images 식별하기
+### 2.2 imageNet을 사용하여 Jetson onboard Camera의 Live images 식별하기
 실시간 이미지 식별 demo는 /aarch64/bin에 imagenet-camera가 있다.
 ###### 
     $ ./imagenet-camera googlenet           # to run using googlenet
     $ ./imagenet-camera alexnet             # to run using alexnet
 
-#### 2.3 DIGITS를 이용한 Detection class 추가하여 재학습하기
+### 2.3 DIGITS를 이용한 Detection class 추가하여 재학습하기
 * 다운로드한 기존 GoogleNet 및 AlexNet 모델은 ImageNet ILSVRC12(100G)의 1000 클래스에 대해 사전학습된 것이다.
 * 새로운 객체 클래스를 인식하려면 DIGITS를 사용하여 새로운 데이터에 대해 네트워크를 재훈련 할 수 있다.
 * 여러 개의 하위 클래스를 하나로 그룹화하여 기존 클래스를 다르게 구성 할 수도 있다.
-##### 2.3.1 이미지 Recognition dataset 다운로드
+#### 2.3.1 이미지 Recognition dataset 다운로드
 * dataset은 imagenet-download.py 이미지 크롤러를 사용하여 DIGITS 서버로 다운로드되며, 아래 명령어로 imagenet-download.py와 그 외 필요한 list파일들이 다운로드된다.
 * 먼저 DIGITS 서버에 충분한 디스크 공간(120G 이상 추천)이 있는지 확인한 후, 데이터 세트가 저장 될 해당 컴퓨터의 디렉토리에서 다음 명령을 실행한다.
 * 참고로, ILSVRC12 클래스 (100GB)를 다운로드하는데 괜찮은 연결로 하룻밤 정도 걸린다.
@@ -38,7 +38,7 @@
     ...
 위 디렉토리 이름의 8 자리 ID 앞에 접두사가 붙은 n을 클래스의 synset ID 라고 하고, [ilsvrc12_synset_words.txt](https://github.com/dusty-nv/jetson-inference/blob/master/data/networks/ilsvrc12_synset_words.txt)에서 클래스의 이름 문자열을 조회 할 수 있다. 예를 들어, n01484850 great white shark 이다.
 
-##### 2.3.2 객체 클래스 사용자 정의
+#### 2.3.2 객체 클래스 사용자 정의
 DIGITS는 폴더의 계층구조에서 데이터를 예상하므로 그룹에 대한 디렉토리를 생성한 다음, 위에서 다운로드한 ILSVRC12의 synsets에 심볼릭 링크 할 수 있다. DIGITS는 최상위 그룹의 모든 폴더에 있는 이미지를 자동으로 결합한다. 디렉터리 구조는 아래와 유사하며 괄호 안의 값은 그룹을 구성하는 데 사용되는 클래스 수를 나타내고 괄호 안 화살표 옆에있는 값은 연결된 synset ID를 나타낸다.
 ###### 
     ‣ ball/  (7)
@@ -72,7 +72,7 @@ DIGITS는 폴더의 계층구조에서 데이터를 예상하므로 그룹에 �
 
 이 예에서 링크는 12_classes 폴더에 작성되며 스크립트의 첫 번째 인수는 이전 단계에서 다운로드한 ILSVRC12 경로이다.
 
-##### 2.3.3 Classification dataset를 DIGITS로 가져 오기
+#### 2.3.3 Classification dataset를 DIGITS로 가져 오기
 브라우저를 DIGITS 서버 인스턴스로 이동하고 dataset 탭의 드롭 다운에서 새로운 Classification dataset를 생성하도록 선택한다.  
 ![](https://raw.githubusercontent.com/dusty-nv/jetson-inference/master/docs/images/imagenet-digits-new-dataset-menu.png)  
   
@@ -84,7 +84,7 @@ Training images 경로를 이전 단계의 12_classes 폴더로 설정하고 다
   
 페이지 하단의 create 버튼을 사용하여 dataset를 가져온다.(10-15분 소요)  
 
-##### 2.3.4 DIGITS로 이미지 식별 모델 생성하기
+#### 2.3.4 DIGITS로 이미지 식별 모델 생성하기
 이전 데이터 가져 오기 작업이 완료되면 DIGITS 홈 화면으로 돌아가서 Model tab을 선택하고 드롭 다운에서 새 Classification Model을 작성하도록 선택한다.  
   
 ![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-new-model-menu.png)  
@@ -99,7 +99,7 @@ Training images 경로를 이전 단계의 12_classes 폴더로 설정하고 다
   
 ![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-new-model.png)  
 
-##### 2.3.5 DIGITS의 식별 모델 점검
+#### 2.3.5 DIGITS의 식별 모델 점검
 학습이 30 epoches을 완료 한 후에는 학습된 모델이 다음과 같이 나타나야한다.  
   
 ![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-model.png)  

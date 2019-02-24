@@ -2,7 +2,7 @@
 * 1,000 개의 개체를 갖고있는 ImageNet 데이터베이스에서 학습이 되면, 표준 AlexNet 및 GoogleNet 네트워크가 위 1.4 단계에서 다운로드된다.
 * 여기서 imageNet을 사용하는 예제로 imagenet-console이라는 Command-line 인터페이스와 imagenet-camera 라는 라이브 카메라 프로그램을 제공한다.
 ### 2.1 Jetson에서 콘솔 프로그램 이용하기
-위 1.4(building source on jetson)를 수행한 후에
+앞의 [시스템 개요 및 설정](https://github.com/pineland/nvidia-based-deeplearning/wiki/Nvidia%EC%9D%98-two-days-to-a-demo-:--1.-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B0%9C%EC%9A%94-%EB%B0%8F-%EC%84%A4%EC%A0%95)의 5.4(building source on jetson)를 수행한 후에
 ###### 
     $ cd jetson-inference/build/aarch64/bin
     $ ./imagenet-console orange_0.jpg output_0.jpg          # arguments: 입력 이미지, 출력 이미지

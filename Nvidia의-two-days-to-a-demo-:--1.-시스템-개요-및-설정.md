@@ -84,6 +84,7 @@
 
 ### 5.3. DIGITS 설치
 #### (옵션1) 5.3.1 nvidia-docker를 이용한 DIGITS 설치
+이 방법은 DIGITS docker 이미지를 다운로드 받아 실행하는 것이다.
 ##### 5.3.1.1 docker 설치 : [참조](https://github.com/pineland/pineland.github.com/wiki/2.-docker-%EC%84%A4%EC%B9%98)
 ##### 5.3.1.2 nvidia-docker를 이용한 DIGITS 설치 : [참조](https://github.com/pineland/nvidia-based-deeplearning/wiki/3.1-docker%EB%A5%BC-%EC%9D%B4%EC%9A%A9%ED%95%9C-DIGITS-%ED%99%9C%EC%9A%A9%EB%B0%A9%EB%B2%95)
 #### (옵션2) 5.3.2 Native하게 DIGITS 설치 : [참조](https://github.com/dusty-nv/jetson-inference#locating-object-coordinates-using-detectnet)

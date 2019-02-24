@@ -15,10 +15,11 @@
     $ ./imagenet-camera googlenet           # to run using googlenet
     $ ./imagenet-camera alexnet             # to run using alexnet
 
-### 2.3 DIGITS를 이용한 Detection class 추가하여 재학습하기
-* 다운로드한 기존 GoogleNet 및 AlexNet 모델은 ImageNet ILSVRC12(100G)의 1000 클래스에 대해 사전학습된 것이다.
-* 새로운 객체 클래스를 인식하려면 DIGITS를 사용하여 새로운 데이터에 대해 네트워크를 재훈련 할 수 있다.
-* 여러 개의 하위 클래스를 하나로 그룹화하여 기존 클래스를 다르게 구성 할 수도 있다.
+### 2.3 DIGITS를 이용한 모델(네트워크) 재학습하기
+* 다운로드한 기존 GoogleNet 및 AlexNet 모델은 ImageNet ILSVRC12(100G)의 1000 클래스에 대해 사전학습한 것이다.
+* 새로운 객체 클래스를 인식하려면 DIGITS를 사용하여 새로운 데이터에 대해 모델을 재훈련 할 수 있다. 즉, 여러 개의 하위 클래스를 하나로 그룹화하여 기존 클래스를 다르게 구성 할 수도 있다.  
+ 예를 들어, 이 튜토리얼에서는 1000 개 클래스 중 230 개 클래스를 12 개 클래스로 그룹화하고 네트워크를 재교육한다
+
 #### 2.3.1 이미지 Recognition dataset 다운로드
 * dataset은 imagenet-download.py 이미지 크롤러를 사용하여 DIGITS 서버로 다운로드되며, 아래 명령어로 imagenet-download.py와 그 외 필요한 list파일들이 다운로드된다.
 * 먼저 DIGITS 서버에 충분한 디스크 공간(120G 이상 추천)이 있는지 확인한 후, 데이터 세트가 저장 될 해당 컴퓨터의 디렉토리에서 다음 명령을 실행한다.

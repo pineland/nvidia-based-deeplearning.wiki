@@ -19,5 +19,25 @@ detectNet는 2D 이미지를 입력으로 받아들이고 탐지된 경계 상�
     sheep 0 0 0 235.28 300.59 270.52 346.55 0 0 0 0 0 0 0
   
 DIGITS가 사용하는 폴더 구조 및 KITTI 레이블 형식에 대해 좀더 자세히 읽어보라.([참조](https://github.com/NVIDIA/DIGITS/blob/digits-4.0/digits/extensions/data/objectDetection/README.md))
+
 ### 3.2 Downloading the Detection Dataset
-[MS-COCO](http://mscoco.org/) 데이터 세트를 사용하여 카메라 피드에 있는 일상적인 물체의 위치를 ​​탐지하는 모델을 학습하고 배치하는 방법에 대해 알아본다. MS-COCO 객체 클래스를 KITTI 형식으로 변환하는 방법은 [coco2kitti.py](https://github.com/dusty-nv/jetson-inference/blob/master/tools/coco2kitti.py) 스크립트를 참조한다. 일단 DIGITS 폴더 구조에 들어가면 DIGITS에서 데이터 세트로 가져올 수 있다. DIGITS / KITTI 형식으로 이미 사전 처리 된 MS-COCO의 일부 예제 클래스는 편의를 위해 제공된다. DIGITS / KITTI 형식으로 사전 처리된 MS-COCO의 일부 예제 클래스는 편의를 위해 제공된다.
+[MS-COCO](http://mscoco.org/) 데이터 세트를 사용하여 카메라 피드에 있는 일상적인 물체의 위치를 ​​탐지하는 모델을 학습하고 배치하는 방법에 대해 알아본다. MS-COCO 객체 클래스를 KITTI 형식으로 변환하는 방법은 [coco2kitti.py](https://github.com/dusty-nv/jetson-inference/blob/master/tools/coco2kitti.py) 스크립트를 참조한다. 일단 DIGITS 폴더 구조에 들어가면 DIGITS에서 데이터 세트로 가져올 수 있다. DIGITS / KITTI 형식으로 사전 처리된 MS-COCO의 일부 예제 클래스는 편의를 위해 제공된다.  
+  
+DIGITS 서버의 터미널에서 DIGITS / KITTI 형식의 샘플 MS-COCO 클래스들을 다운로드하고 추출한다:  
+##### 
+    $ wget --no-check-certificate https://nvidia.box.com/shared/static/tdrvaw3fd2cwst2zu2jsi0u43vzk8ecu.gz -O coco.tar.gz
+    
+    HTTP request sent, awaiting response... 200 OK
+    Length: 5140413391 (4.5G) [application/octet-stream]
+    Saving to: ‘coco.tar.gz’
+    
+    coco 100%[======================================>]   4.5G  3.33MB/s    in 28m 22s 
+    
+    2017-04-17 10:41:19 (2.5 MB/s) - ‘coco.tar.gz’ saved [5140413391/5140413391]
+
+    $ tar -xzvf coco.tar.gz 
+
+학습데이터에 DIGITS 형식의 비행기, 병, 의자 및 개 클래스들이 포함되어 있다. [coco2kitti.py](https://github.com/dusty-nv/jetson-inference/blob/master/tools/coco2kitti.py)는 다른 클래스들을 변환하는 데 사용할 수 있다. 
+
+### 3.3 Importing the Detection Dataset into DIGITS
+ 

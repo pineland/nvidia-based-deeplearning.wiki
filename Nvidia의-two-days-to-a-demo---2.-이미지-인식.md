@@ -135,8 +135,6 @@ Jetson TX1 / TX2의 브라우저에서 DIGITS 서버에 접속하여 GoogleNet-I
       --model=$NET/snapshot_iter_184080.caffemodel --labels=$NET/labels.txt \
       --input_blob=data --output_blob=softmax
   
-이전과 같이 식별 및 정확도가 출력 이미지에 오버레이된다. 원래 네트워크의 결과와 비교할 때, 재 훈련 된 GoogleNet-12는 원래 GoogleNet-1000과 비슷한 식별을 만든다.
-  
-![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-tensorRT-console-bird.png)  
-  
-위의 확장 커맨드라인 매개 변수는 imagenet-camera를 사용하여 사용자 정의 분류 모델을 로드한다.  
+이전과 같이 식별 및 정확도가 출력 이미지에 오버레이된다. 원래 네트워크의 결과와 비교할 때, 재 훈련 된 GoogleNet-12는 원래 GoogleNet-1000과 비슷한 성능을 나타낸다.
+ 
+![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-tensorRT-console-bird.png) 

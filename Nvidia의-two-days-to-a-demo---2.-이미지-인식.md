@@ -118,15 +118,15 @@ Classify One 버튼을 누르면 다음과 비슷한 페이지가 나타난다.
 ![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-infer-cat.png)  
 이미지는 새 GoogleNet-12 모델로 분류되며 원래 GoogleNet-1000에서는 Lynx에 속한다.  
 ##### 2.3.6 Jetson에 모델 Snapshot 다운로드
-Jetson TX1 / TX2의 브라우저에서 DIGITS 서버와 GoogleNet-ILSVRC12 하위 모델로 이동한다. Trained Models 섹션에서 드롭 다운하여 원하는 스냅 샷(보통 가장 높은 epoch를 가진 스냅 샷)을 선택하고  Download Model 버튼을 클릭한다.
+Jetson TX1 / TX2의 브라우저에서 DIGITS 서버에 접속하여 GoogleNet-ILSVRC12-subset 모델로 이동한다. Trained Models 섹션에서 드롭 다운하여 원하는 스냅 샷(보통 가장 높은 epoch를 가진 스냅 샷)을 선택하고  Download Model 버튼을 클릭한다.
   
 ![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/imagenet-digits-model-download.png)  
   
-선택적으로, 동일한 네트워크에서 Jetson 및 DIGITS 서버에 액세스 할 수 없는 경우 위 단계를 사용하여 스냅 샷을 중간 시스템에 다운로드 한 다음 SCP 또는 USB 스틱을 사용하여 Jetson에 복사 할 수 있다. 그런 다음 아래와 유사한 명령으로 아카이브 압축을 푼다.  
+만일 동일한 네트워크에서 Jetson과 DIGITS 서버에 액세스 할 수 없는 경우라면, 위 단계를 사용하여 스냅 샷을 중간 시스템에 다운로드 한 다음 SCP 또는 USB 스틱을 사용하여 Jetson에 복사 할 수 있다. 그런 다음 아래와 유사한 명령으로 아카이브 압축을 푼다.  
 ###### 
     tar -xzvf 20170524-140310-8c0b_epoch_30.0.tar.gz
-다음으로 Jetson에서 실행되는 TensorRT에 사용자 지정 스냅 샷을 load한다.  
-##### 2.3.7 Jetson에 사용자 정의 모델(Custom Model) Load
+다음으로 Jetson에서 실행되는 TensorRT에 사용자 지정 스냅 샷을 로드한다.  
+##### 2.3.7 Jetson에 사용자 정의 모델(Custom Model) 로드
 이전에 사용했던 imagenet-console 및 imagenet-camera 프로그램도 사용자 정의 모델 스냅 샷 로드를 위한 확장 커맨드라인 매개 변수를 허용한다. 아래의 $ NET 변수를 압축 해제 된 스냅 샷 경로로 설정한다.  
 ###### 
     $ NET=networks/GoogleNet-ILSVRC12-subset

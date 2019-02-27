@@ -11,4 +11,13 @@ detectNet는 2D 이미지를 입력으로 받아들이고 탐지된 경계 상�
   7. coco-dog (MS COCO dog class)  
   
 ### 3.1 Detection Data Formatting in DIGITS
-예를 들어 [KITTI](http://www.cvlibs.net/datasets/kitti/eval_object.php), [MS-COCO](http://mscoco.org/) 등이 포함된 개체 탐지 데이터 세트. KITTI 데이터 세트를 사용하려면 이 KITTI 데이터 세트로의 DIGITS 개체 탐지 [자습서](https://github.com/NVIDIA/DIGITS/blob/digits-4.0/digits/extensions/data/objectDetection/README.md)를 따르십시오.
+예를 들어 [KITTI](http://www.cvlibs.net/datasets/kitti/eval_object.php), [MS-COCO](http://mscoco.org/) 등이 포함된 개체 탐지 데이터 세트. KITTI 데이터 세트를 사용하려면 이 KITTI 데이터 세트로의 DIGITS 개체 탐지 [자습서](https://github.com/NVIDIA/DIGITS/blob/digits-4.0/digits/extensions/data/objectDetection/README.md)를 따라야 한다.  
+  
+데이터 세트에 관계없이 DIGITS는 탐지 경계 레이블을 처리하기 위해 KITTI 메타 데이터 형식을 사용한다. 이것들은 이미지 파일 이름에 해당하는 프레임 번호가 있는 텍스트 파일로 구성되며 다음과 같은 내용을 포함한다.
+######
+    dog 0 0 0 528.63 315.22 569.09 354.18 0 0 0 0 0 0 0
+    sheep 0 0 0 235.28 300.59 270.52 346.55 0 0 0 0 0 0 0
+  
+DIGITS가 사용하는 폴더 구조 및 KITTI 레이블 형식에 대해 좀더 자세히 읽어보라.([참조](https://github.com/NVIDIA/DIGITS/blob/digits-4.0/digits/extensions/data/objectDetection/README.md))
+### 3.2 Downloading the Detection Dataset
+[MS-COCO](http://mscoco.org/) 데이터 세트를 사용하여 카메라 피드에 있는 일상적인 물체의 위치를 ​​탐지하는 모델을 학습하고 배치하는 방법에 대해 알아본다. MS-COCO 객체 클래스를 KITTI 형식으로 변환하는 방법은 [coco2kitti.py](https://github.com/dusty-nv/jetson-inference/blob/master/tools/coco2kitti.py) 스크립트를 참조한다. 일단 DIGITS 폴더 구조에 들어가면 DIGITS에서 데이터 세트로 가져올 수 있다. DIGITS / KITTI 형식으로 이미 사전 처리 된 MS-COCO의 일부 예제 클래스는 편의를 위해 제공된다. DIGITS / KITTI 형식으로 사전 처리된 MS-COCO의 일부 예제 클래스는 편의를 위해 제공된다.

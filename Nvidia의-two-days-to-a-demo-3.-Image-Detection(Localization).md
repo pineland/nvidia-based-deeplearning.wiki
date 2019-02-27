@@ -40,4 +40,31 @@ DIGITS 서버의 터미널에서 DIGITS / KITTI 형식의 샘플 MS-COCO 클래�
 학습데이터에 DIGITS 형식의 비행기, 병, 의자 및 개 클래스들이 포함되어 있다. [coco2kitti.py](https://github.com/dusty-nv/jetson-inference/blob/master/tools/coco2kitti.py)는 다른 클래스들을 변환하는 데 사용할 수 있다. 
 
 ### 3.3 Importing the Detection Dataset into DIGITS
- 
+브라우저를 DIGITS 서버 인스턴스로 이동하고 데이터 세트 탭을 드롭 다운하여 새로운 탐지 데이터 세트를 만들도록 선택한다.  
+![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/detectnet-digits-new-dataset-menu.png)
+  
+양식 필드에서 aerial 데이터 세트를 추출한 위치 아래의 이미지 및 레이블 폴더에 대해 다음 옵션과 경로를 지정한다.  
+* Training image folder: coco/train/images/dog
+* Training label folder: coco/train/labels/dog
+* Validation image folder: coco/val/images/dog
+* Validation label folder: coco/val/labels/dog
+* Pad image (Width x Height): 640 x 640
+* Custom classes: dontcare, dog
+* Group Name: MS-COCO
+* Dataset Name: coco-dog
+![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/detectnet-digits-new-dataset-dog.png)
+선택한 데이터 세트의 이름을 지정하고 페이지 아래쪽에 있는 Create 버튼을 클릭하여 imorting 작업을 시작한다.  
+
+### 3.4 Creating DetectNet Model with DIGITS
+데이터 importing 작업이 완료되면 DIGITS 홈 화면으로 돌아가서 Model 탭을 선택하고 드롭 다운에서 새 탐지 모델을 생성하도록 선택한다.  
+![](https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/detectnet-digits-new-model-menu.png)
+
+양식에서 다음 설정을 지정하십시오.
+* Select Dataset: coco-dog
+* Training epochs: 100
+* Subtract Mean: none
+* Solver Type: Adam
+* Base learning rate: 2.5e-05
+* Select Show advanced learning options
+  * Policy: Exponential Decay
+  * Gamma: 0.99

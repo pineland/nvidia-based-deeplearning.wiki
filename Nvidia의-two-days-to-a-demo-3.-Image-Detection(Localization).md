@@ -96,4 +96,8 @@ DetectNet은 Googlenet에서 파생되므로 Googlenet의 사전 훈련 된 가�
 * Group Name MS-COCO
 * Model Name DetectNet-COCO-Dog
 
-마지막으로, 아래쪽에있는 create 버튼을 클릭하여 학습을 시작한다.  
+마지막으로, 아래쪽에 있는 create 버튼을 클릭하여 학습을 시작한다.  
+<img src="https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/detectnet-digits-new-model-dog.png" width="40%"></img>
+
+### 3.8 DIGITS에서 DetectNet 모델 추론 테스트
+mAP (Mean Average Precision) 플롯이 증가하기 시작할 때까지 50 epochs 정도의 훈련을 잠시동안 실행하라.

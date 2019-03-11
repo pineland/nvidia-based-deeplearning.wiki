@@ -79,3 +79,6 @@ DetectNet의 네트워크 기본 배치 크기 인 10은 학습 중 최대 12GB 
   |12GB or larger | [network defaults] (10) | Leave blank (1)|
 
 12GB 이상의 메모리가 있는 카드로 학습하는 경우 Batch Size를 기본값으로 두고 Batch Accumulation을 공백으로 두고, 메모리가 적은 GPU의 경우 위의 설정을 사용하라.
+
+### 3.6 Specifying the DetectNet Prototxt
+네트워크 영역에서 Custom Network 탭을 선택한 다음 [detectnet.prototxt](https://github.com/dusty-nv/jetson-inference/blob/master/data/networks/detectnet.prototxt)의 내용을 복사 / 붙여 넣기하라.

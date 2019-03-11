@@ -41,7 +41,7 @@ DIGITS 서버의 터미널에서 DIGITS / KITTI 형식의 샘플 MS-COCO 클래�
 
 ### 3.3 Importing the Detection Dataset into DIGITS
 브라우저를 DIGITS 서버 인스턴스로 이동하고 데이터 세트 탭을 드롭 다운하여 새로운 탐지 데이터 세트를 만들도록 선택한다.  
-<img src="https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/detectnet-digits-new-dataset-menu.png" width="25%"></img>
+<img src="https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/detectnet-digits-new-dataset-menu.png" width="30%"></img>
   
 양식 필드에서 aerial 데이터 세트를 추출한 위치 아래의 이미지 및 레이블 폴더에 대해 다음 옵션과 경로를 지정한다.  
 * Training image folder: coco/train/images/dog

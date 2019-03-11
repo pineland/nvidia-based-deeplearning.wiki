@@ -92,3 +92,8 @@ DetectNet은 Googlenet에서 파생되므로 Googlenet의 사전 훈련 된 가�
     wget http://dl.caffe.berkeleyvision.org/bvlc_googlenet.caffemodel
 
 그런 다음 Pretrained Model 필드에서 Googlenet에 대한 경로를 지정한다.  
+학습할 GPU를 선택하고 모델의 이름과 그룹을 설정한다.  
+* Group Name MS-COCO
+* Model Name DetectNet-COCO-Dog
+
+마지막으로, 아래쪽에있는 create 버튼을 클릭하여 학습을 시작한다.  

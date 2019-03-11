@@ -73,7 +73,7 @@ DIGITS 서버의 터미널에서 DIGITS / KITTI 형식의 샘플 MS-COCO 클래�
 DetectNet의 네트워크 기본 배치 크기 인 10은 학습 중 최대 12GB GPU 메모리를 소모한다. 그러나 Batch Accumulation 필드를 사용하면 12GB 미만의 메모리로 GPU에서 DetectNet을 학습할 수 있다. DIGITS 서버에서 사용 가능한 GPU 메모리 양에 따라 아래 표를 참조하라.
  
 | GPU Memory       | Batch Size     | Batch Accumulation     |
-| :------------- | :----------: | -----------: |
+| :-------------: | :----------: | :-----------: |
 |  4GB | 2   | 5   |
 | 8GB   | 5 | 2  | 
 12GB or larger | [network defaults] (10) | Leave blank (1)|

@@ -81,4 +81,14 @@ DetectNet의 네트워크 기본 배치 크기 인 10은 학습 중 최대 12GB 
 12GB 이상의 메모리가 있는 카드로 학습하는 경우 Batch Size를 기본값으로 두고 Batch Accumulation을 공백으로 두고, 메모리가 적은 GPU의 경우 위의 설정을 사용하라.
 
 ### 3.6 Specifying the DetectNet Prototxt
-네트워크 영역에서 Custom Network 탭을 선택한 다음 [detectnet.prototxt](https://github.com/dusty-nv/jetson-inference/blob/master/data/networks/detectnet.prototxt)의 내용을 복사 / 붙여 넣기하라.
+네트워크 영역에서 Custom Network 탭을 선택한 다음 [detectnet.prototxt](https://github.com/dusty-nv/jetson-inference/blob/master/data/networks/detectnet.prototxt)의 내용을 복사 / 붙여 넣기하라.  
+<img src="https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/detectnet-digits-custom-network.jpg" width="40%"></img>
+
+DetectNet prototxt는 repo의 [data/networks/detectnet.prototxt](https://github.com/dusty-nv/jetson-inference/blob/master/data/networks/detectnet.prototxt)에 있다.  
+
+### 3.7 사전 훈련된 Googlenet으로 모델 학습하기
+DetectNet은 Googlenet에서 파생되므로 Googlenet의 사전 훈련 된 가중치를 사용하는 것이 강력하게 권장되므로 학습속도를 높이고 학습을 크게 안정시키는 데 도움이 된다. 여기에서 Googlenet 모델을 다운로드하거나 DIGITS 서버에서 다음 명령을 실행하라.  
+######  
+    wget http://dl.caffe.berkeleyvision.org/bvlc_googlenet.caffemodel
+
+그런 다음 Pretrained Model 필드에서 Googlenet에 대한 경로를 지정한다.  

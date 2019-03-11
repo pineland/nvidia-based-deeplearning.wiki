@@ -68,3 +68,10 @@ DIGITS 서버의 터미널에서 DIGITS / KITTI 형식의 샘플 MS-COCO 클래�
 * Select Show advanced learning options
   * Policy: Exponential Decay
   * Gamma: 0.99
+
+### 3.5
+
+| Column 1       | Column 2     | Column 3     |
+| :------------- | :----------: | -----------: |
+|  Cell Contents | More Stuff   | And Again    |
+| You Can Also   | Put Pipes In | Like this  | 

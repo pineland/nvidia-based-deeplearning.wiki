@@ -57,7 +57,7 @@ DIGITS 서버의 터미널에서 DIGITS / KITTI 형식의 샘플 MS-COCO 클래�
 
 ### 3.4 Creating DetectNet Model with DIGITS
 데이터 importing 작업이 완료되면 DIGITS 홈 화면으로 돌아가서 Model 탭을 선택하고 드롭 다운에서 새 탐지 모델을 생성하도록 선택한다.  
-<img src="https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/detectnet-digits-new-model-menu.png" width="25%"></img>
+<img src="https://github.com/dusty-nv/jetson-inference/raw/master/docs/images/detectnet-digits-new-model-menu.png" width="40%"></img>
 
 양식에서 다음 설정을 지정하십시오.
 * Select Dataset: coco-dog
